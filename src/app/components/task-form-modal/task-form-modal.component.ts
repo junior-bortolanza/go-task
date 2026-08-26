@@ -1,4 +1,4 @@
-import { DIALOG_DATA } from '@angular/cdk/dialog';
+import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { Component, inject } from '@angular/core';
 import { ITaksFormModalData } from '../../interfaces/task-form-moda-data.interface';
 import {
@@ -7,6 +7,7 @@ import {
   Validators,
   FormControl,
 } from '@angular/forms';
+import { ITaskFormControls } from '../../interfaces/taks-form-controls.interface';
 
 @Component({
   selector: 'app-task-form-modal',
@@ -16,6 +17,7 @@ import {
 })
 export class TaskFormModalComponent {
   readonly _data: ITaksFormModalData = inject(DIALOG_DATA);
+  readonly _dialogRef = inject(DialogRef);
 
   taskForm: FormGroup = new FormGroup({
     name: new FormControl(this._data.formValues.name, [
@@ -28,5 +30,11 @@ export class TaskFormModalComponent {
     ]),
   });
 
-  onFormSubmit() {}
+  onFormSubmit() {
+    this.cloaseModal(this.taskForm.value);
+  }
+
+  cloaseModal(formValues: ITaskFormControls | undefined = undefined) {
+    this._dialogRef.close(formValues);
+  }
 }
